@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-dougaka-actor
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dougakaactorvideoproduction.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-dougaka-actor")
+  (:iri-base "https://itonami.cloud/ns/dougaka-actor-video-production#")
+
+  (class :dougaka-actor-video-production/ThemeProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-actor-video-production/DomainGovernedArtifact])
+    (:primary-key :dougaka-actor-video-production/proposalId)
+    (:required [:dougaka-actor-video-production/proposalId :dougaka-actor-video-production/themeTitle :dougaka-actor-video-production/genreCategory :dougaka-actor-video-production/proposedAt :dougaka-actor-video-production/sealed :dougaka-actor-video-production/tickId])
+    (:invariant "A VideoWorkOrder may only be created from a GovernorDecision with verdict 'commit'; hard-reject and hold verdicts must never produce a work")
+    (:meaning "Enforces that only governor-approved proposals can become work orders."))
+
+  (class :dougaka-actor-video-production/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-actor-video-production/DomainGovernedArtifact])
+    (:primary-key :dougaka-actor-video-production/decisionId)
+    (:required [:dougaka-actor-video-production/decisionId :dougaka-actor-video-production/verdict :dougaka-actor-video-production/rationale :dougaka-actor-video-production/decidedAt :dougaka-actor-video-production/cleanScore :dougaka-actor-video-production/proposalId])
+    (:invariant "Once a ProducedVideo is committed to the ledger (ledgerCommitted = true), no property mutation is permitted; the record is append-only.")
+    (:meaning "Guarantees immutability of the production ledger."))
+
+  (class :dougaka-actor-video-production/VideoWorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-actor-video-production/DomainGovernedArtifact])
+    (:primary-key :dougaka-actor-video-production/workOrderId)
+    (:required [:dougaka-actor-video-production/workOrderId :dougaka-actor-video-production/shotListSpec :dougaka-actor-video-production/targetResolution :dougaka-actor-video-production/targetDurationSeconds :dougaka-actor-video-production/dispatchedAt :dougaka-actor-video-production/decisionId])
+    (:invariant "A CadenceTick may only fire when the actor's cadence is active (cadenceActive = true in the associated PublicationRecord); inactive actors m")
+    (:meaning "Controls actor cadence lifecycle."))
+
+  (class :dougaka-actor-video-production/ProducedVideo
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-actor-video-production/DomainGovernedArtifact])
+    (:primary-key :dougaka-actor-video-production/videoId)
+    (:required [:dougaka-actor-video-production/videoId :dougaka-actor-video-production/videoTitle :dougaka-actor-video-production/durationSeconds :dougaka-actor-video-production/resolution :dougaka-actor-video-production/producedAt :dougaka-actor-video-production/ledgerCommitted :dougaka-actor-video-production/workOrderId])
+    (:invariant "A ThemeProposal must have sealed = true before a GovernorDecision can be rendered against it; unsealed proposals are ineligible for review.")
+    (:meaning "Ensures proposals are sealed before governance."))
+
+  (class :dougaka-actor-video-production/PublicationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-actor-video-production/DomainGovernedArtifact])
+    (:primary-key :dougaka-actor-video-production/publicationId)
+    (:required [:dougaka-actor-video-production/publicationId :dougaka-actor-video-production/publishedAt :dougaka-actor-video-production/publicationChannel :dougaka-actor-video-production/actorIdentity :dougaka-actor-video-production/cadenceActive :dougaka-actor-video-production/videoId])
+    (:invariant "A ProducedVideo's resolution must conform to the target resolution specified in its source VideoWorkOrder (default 720x1280 for vertical sho")
+    (:meaning "Enforces vertical short-video format standards."))
+
+  (class :dougaka-actor-video-production/CadenceTick
+    (:extends [:kotoba/Resource])
+    (:implements [:dougaka-actor-video-production/DomainGovernedArtifact])
+    (:primary-key :dougaka-actor-video-production/tickId)
+    (:required [:dougaka-actor-video-production/tickId :dougaka-actor-video-production/scheduledAt :dougaka-actor-video-production/loopPhase :dougaka-actor-video-production/executed])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A scheduled cadence tick event that triggers the outer loop for video production, driving the four-layer pipeline architecture."))
+
+  (relation :dougaka-actor-video-production/themeProposalGovernorDecision
+    (:from :dougaka-actor-video-production/ThemeProposal)
+    (:to :dougaka-actor-video-production/GovernorDecision)
+    (:foreign-key :dougaka-actor-video-production/proposalId))
+
+  (relation :dougaka-actor-video-production/governorDecisionVideoWorkOrder
+    (:from :dougaka-actor-video-production/GovernorDecision)
+    (:to :dougaka-actor-video-production/VideoWorkOrder)
+    (:foreign-key :dougaka-actor-video-production/decisionId))
+
+  (relation :dougaka-actor-video-production/videoWorkOrderProducedVideo
+    (:from :dougaka-actor-video-production/VideoWorkOrder)
+    (:to :dougaka-actor-video-production/ProducedVideo)
+    (:foreign-key :dougaka-actor-video-production/workOrderId))
+
+  (relation :dougaka-actor-video-production/producedVideoPublicationRecord
+    (:from :dougaka-actor-video-production/ProducedVideo)
+    (:to :dougaka-actor-video-production/PublicationRecord)
+    (:foreign-key :dougaka-actor-video-production/videoId))
+
+  (relation :dougaka-actor-video-production/cadenceTickThemeProposal
+    (:from :dougaka-actor-video-production/CadenceTick)
+    (:to :dougaka-actor-video-production/ThemeProposal)
+    (:foreign-key :dougaka-actor-video-production/tickId))
+
+  (action :dougaka-actor-video-production/seal-theme-proposal
+    (:target :dougaka-actor-video-production/ThemeProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals a theme proposal and forwards it to DougakaGovernor for censorship review."))
+
+  (action :dougaka-actor-video-production/render-governor-verdict
+    (:target :dougaka-actor-video-production/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the governor's censorship verdict (commit, hold, or hard-reject) on a theme proposal."))
+
+  (action :dougaka-actor-video-production/dispatch-video-work-order
+    (:target :dougaka-actor-video-production/VideoWorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and dispatches a video work order to the dougaka pipeline engine for an approved proposal."))
+
+  (action :dougaka-actor-video-production/commit-produced-video
+    (:target :dougaka-actor-video-production/ProducedVideo)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commits a produced video artifact to the append-only ledger for publication eligibility."))
+
+  (action :dougaka-actor-video-production/publish-video-record
+    (:target :dougaka-actor-video-production/PublicationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the publication of a committed video through the app-aozora embed-video pathway."))
+
+  (action :dougaka-actor-video-production/fire-cadence-tick
+    (:target :dougaka-actor-video-production/CadenceTick)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a scheduled cadence tick to initiate the outer loop for video production."))
+
+)
