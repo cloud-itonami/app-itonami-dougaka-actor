@@ -18,21 +18,22 @@ import type {
 
 export namespace GovernorDecision {
   export type PropertyKeys =
-    | 'cleanScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'decidedAt'
-    | 'decisionId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalId'
+    | 'ontologyVerificationState'
     | 'rationale'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verdict';
 
   export interface Links {
-    readonly sourceProposal: $SingleLinkAccessor<ThemeProposal>;
+    readonly governedProposal: $SingleLinkAccessor<ThemeProposal>;
     readonly workOrders: VideoWorkOrder.ObjectSet;
   }
 
@@ -40,9 +41,9 @@ export namespace GovernorDecision {
     /**
      *   property status: active
      *
-     *   display name: 'CleanScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cleanScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +59,15 @@ export namespace GovernorDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,15 +83,21 @@ export namespace GovernorDecision {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'Rationale'
      */
     readonly rationale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +137,16 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'GovernorDecision';
-  primaryKeyApiName: 'decisionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: GovernorDecision.ObjectSet;
     props: GovernorDecision.Props;
     linksType: GovernorDecision.Links;
     strictProps: GovernorDecision.StrictProps;
-    requiredProps: 'decisionId';
+    requiredProps: 'entityId';
     apiName: 'GovernorDecision';
-    description: 'A censorship and approval decision made by DougakaGovernor on a theme proposal, resulting in commit, hold, or hard-reject outcomes.';
+    description: 'The DougakaGovernor verdict on a theme proposal, either approved or rejected.';
     displayName: 'Governor Decision';
     icon: {
       type: 'blueprint';
@@ -148,25 +155,25 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceProposal: $ObjectMetadata.Link<ThemeProposal, false>;
+      governedProposal: $ObjectMetadata.Link<ThemeProposal, false>;
       workOrders: $ObjectMetadata.Link<VideoWorkOrder, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'decisionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CleanScore'
+       *   display name: 'CanonicalTargetId'
        */
-      cleanScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +189,15 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +213,21 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'Rationale'
        */
       rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +249,7 @@ export interface GovernorDecision extends $ObjectTypeDefinition {
     };
     rid: 'ri.GovernorDecision';
     status: 'ACTIVE';
-    titleProperty: 'decisionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +259,7 @@ export const GovernorDecision = {
   type: 'object',
   apiName: 'GovernorDecision',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'decisionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.GovernorDecision',

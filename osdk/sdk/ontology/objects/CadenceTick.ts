@@ -17,14 +17,17 @@ import type {
 
 export namespace CadenceTick {
   export type PropertyKeys =
+    | 'actorActive'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'executed'
+    | 'entityId'
     | 'executionMode'
+    | 'firedAt'
     | 'governanceStatus'
-    | 'loopPhase'
-    | 'scheduledAt'
-    | 'tickId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'tickSequence'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -33,6 +36,18 @@ export namespace CadenceTick {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActorActive'
+     */
+    readonly actorActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,9 +63,9 @@ export namespace CadenceTick {
     /**
      *   property status: active
      *
-     *   display name: 'Executed'
+     *   display name: 'EntityId'
      */
-    readonly executed: $PropType['boolean'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -60,27 +75,33 @@ export namespace CadenceTick {
     /**
      *   property status: active
      *
+     *   display name: 'FiredAt'
+     */
+    readonly firedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LoopPhase'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly loopPhase: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TickId'
+     *   display name: 'TickSequence'
      */
-    readonly tickId: $PropType['string'];
+    readonly tickSequence: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -114,16 +135,16 @@ export interface CadenceTick extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CadenceTick';
-  primaryKeyApiName: 'tickId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CadenceTick.ObjectSet;
     props: CadenceTick.Props;
     linksType: CadenceTick.Links;
     strictProps: CadenceTick.StrictProps;
-    requiredProps: 'tickId';
+    requiredProps: 'entityId';
     apiName: 'CadenceTick';
-    description: 'A scheduled cadence tick event that triggers the outer loop for video production, driving the four-layer pipeline architecture.';
+    description: 'A scheduled tick event that triggers the outer loop for video production.';
     displayName: 'Cadence Tick';
     icon: {
       type: 'blueprint';
@@ -132,18 +153,30 @@ export interface CadenceTick extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       triggeredProposals: $ObjectMetadata.Link<ThemeProposal, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tickId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActorActive'
+       */
+      actorActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -159,9 +192,9 @@ export interface CadenceTick extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Executed'
+       *   display name: 'EntityId'
        */
-      executed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,27 +204,33 @@ export interface CadenceTick extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FiredAt'
+       */
+      firedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LoopPhase'
+       *   display name: 'OntologyVerificationState'
        */
-      loopPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TickId'
+       *   display name: 'TickSequence'
        */
-      tickId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      tickSequence: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,7 +246,7 @@ export interface CadenceTick extends $ObjectTypeDefinition {
     };
     rid: 'ri.CadenceTick';
     status: 'ACTIVE';
-    titleProperty: 'tickId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -217,7 +256,7 @@ export const CadenceTick = {
   type: 'object',
   apiName: 'CadenceTick',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tickId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CadenceTick',

@@ -18,19 +18,20 @@ import type {
 
 export namespace ProducedVideo {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationSeconds'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ledgerCommitted'
-    | 'producedAt'
-    | 'resolution'
+    | 'ontologyVerificationState'
+    | 'renderedAt'
+    | 'renderQualityScore'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'videoId'
-    | 'videoTitle'
-    | 'workOrderId';
+    | 'videoPath';
 
   export interface Links {
     readonly publicationRecords: PublicationRecord.ObjectSet;
@@ -38,6 +39,12 @@ export namespace ProducedVideo {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +66,12 @@ export namespace ProducedVideo {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,21 +84,27 @@ export namespace ProducedVideo {
     /**
      *   property status: active
      *
-     *   display name: 'LedgerCommitted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerCommitted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProducedAt'
+     *   display name: 'RenderedAt'
      */
-    readonly producedAt: $PropType['timestamp'] | undefined;
+    readonly renderedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Resolution'
+     *   display name: 'RenderQualityScore'
      */
-    readonly resolution: $PropType['string'] | undefined;
+    readonly renderQualityScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,21 +120,9 @@ export namespace ProducedVideo {
     /**
      *   property status: active
      *
-     *   display name: 'VideoId'
+     *   display name: 'VideoPath'
      */
-    readonly videoId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'VideoTitle'
-     */
-    readonly videoTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkOrderId'
-     */
-    readonly workOrderId: $PropType['string'] | undefined;
+    readonly videoPath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,17 +144,17 @@ export interface ProducedVideo extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ProducedVideo';
-  primaryKeyApiName: 'videoId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ProducedVideo.ObjectSet;
     props: ProducedVideo.Props;
     linksType: ProducedVideo.Links;
     strictProps: ProducedVideo.StrictProps;
-    requiredProps: 'videoId';
+    requiredProps: 'entityId';
     apiName: 'ProducedVideo';
-    description: 'A completed video artifact stored in the append-only ledger, ready for publication through the app-aozora embed-video pathway.';
-    displayName: 'Produced Video Artifact';
+    description: 'A rendered video artifact committed to the append-only ledger.';
+    displayName: 'Produced Video';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +162,25 @@ export interface ProducedVideo extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       publicationRecords: $ObjectMetadata.Link<PublicationRecord, true>;
       sourceWorkOrder: $ObjectMetadata.Link<VideoWorkOrder, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'videoId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,6 +202,12 @@ export interface ProducedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -201,21 +220,27 @@ export interface ProducedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LedgerCommitted'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerCommitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProducedAt'
+       *   display name: 'RenderedAt'
        */
-      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      renderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resolution'
+       *   display name: 'RenderQualityScore'
        */
-      resolution: $PropertyDef<'string', 'nullable', 'single'>;
+      renderQualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,25 +256,13 @@ export interface ProducedVideo extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VideoId'
+       *   display name: 'VideoPath'
        */
-      videoId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VideoTitle'
-       */
-      videoTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkOrderId'
-       */
-      workOrderId: $PropertyDef<'string', 'nullable', 'single'>;
+      videoPath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ProducedVideo';
     status: 'ACTIVE';
-    titleProperty: 'videoId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +272,7 @@ export const ProducedVideo = {
   type: 'object',
   apiName: 'ProducedVideo',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'videoId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ProducedVideo',

@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchVideoWorkOrder {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    decisionId: {
-      displayName: 'DecisionId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     dispatchedAt: {
       displayName: 'DispatchedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -34,6 +34,12 @@ export namespace dispatchVideoWorkOrder {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,10 +53,22 @@ export namespace dispatchVideoWorkOrder {
       nullable: false;
       type: 'string';
     };
-    shotListSpec: {
-      displayName: 'ShotListSpec';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    renderStatus: {
+      displayName: 'RenderStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     targetDurationSeconds: {
@@ -77,31 +95,31 @@ export namespace dispatchVideoWorkOrder {
       nullable: false;
       type: 'string';
     };
-    workOrderId: {
-      displayName: 'WorkOrderId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Creates and dispatches a video work order to the dougaka pipeline engine for an approved proposal.
+   * Creates and dispatches a work order to the dougaka rendering engine for an approved proposal.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decisionId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly dispatchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly shotListSpec: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly renderStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly targetDurationSeconds: ActionParam.PrimitiveType<'integer'>;
 
@@ -110,14 +128,12 @@ export namespace dispatchVideoWorkOrder {
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly workOrderId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates and dispatches a video work order to the dougaka pipeline engine for an approved proposal.
+     * Creates and dispatches a work order to the dougaka rendering engine for an approved proposal.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchVideoWorkOrder.Params,
@@ -132,29 +148,31 @@ export namespace dispatchVideoWorkOrder {
 }
 
 /**
- * Creates and dispatches a video work order to the dougaka pipeline engine for an approved proposal.
+ * Creates and dispatches a work order to the dougaka rendering engine for an approved proposal.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [decisionId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [dispatchedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} shotListSpec
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [renderStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} targetDurationSeconds
  * @param {ActionParam.PrimitiveType<"string">} targetResolution
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} workOrderId
  */
 export interface dispatchVideoWorkOrder extends ActionDefinition<dispatchVideoWorkOrder.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchVideoWorkOrder';
-    description: 'Creates and dispatches a video work order to the dougaka pipeline engine for an approved proposal.';
+    description: 'Creates and dispatches a work order to the dougaka rendering engine for an approved proposal.';
     displayName: 'Dispatch Video Work Order';
     modifiedEntities: {
       VideoWorkOrder: {

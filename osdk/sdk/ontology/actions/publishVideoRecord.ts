@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishVideoRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorIdentity: {
-      displayName: 'ActorIdentity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    channelSlug: {
+      displayName: 'ChannelSlug';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    cadenceActive: {
-      displayName: 'CadenceActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +35,12 @@ export namespace publishVideoRecord {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,14 +53,14 @@ export namespace publishVideoRecord {
       nullable: false;
       type: 'string';
     };
-    publicationChannel: {
-      displayName: 'PublicationChannel';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    publicationId: {
-      displayName: 'PublicationId';
+    publicationUrl: {
+      displayName: 'PublicationUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -64,6 +70,12 @@ export namespace publishVideoRecord {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,47 +89,43 @@ export namespace publishVideoRecord {
       nullable: false;
       type: 'string';
     };
-    videoId: {
-      displayName: 'VideoId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Records the publication of a committed video through the app-aozora embed-video pathway.
+   * Records the publication of a produced video through the app-aozora embed pathway.
    */
   export interface Params {
-    readonly actorIdentity: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly cadenceActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly channelSlug: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicationChannel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publicationId: ActionParam.PrimitiveType<'string'>;
+    readonly publicationUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly videoId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the publication of a committed video through the app-aozora embed-video pathway.
+     * Records the publication of a produced video through the app-aozora embed pathway.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishVideoRecord.Params,
@@ -132,29 +140,30 @@ export namespace publishVideoRecord {
 }
 
 /**
- * Records the publication of a committed video through the app-aozora embed-video pathway.
+ * Records the publication of a produced video through the app-aozora embed pathway.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actorIdentity
- * @param {ActionParam.PrimitiveType<"boolean">} [cadenceActive]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} channelSlug
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} publicationChannel
- * @param {ActionParam.PrimitiveType<"string">} publicationId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicationUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [videoId]
  */
 export interface publishVideoRecord extends ActionDefinition<publishVideoRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishVideoRecord';
-    description: 'Records the publication of a committed video through the app-aozora embed-video pathway.';
+    description: 'Records the publication of a produced video through the app-aozora embed pathway.';
     displayName: 'Publish Video Record';
     modifiedEntities: {
       PublicationRecord: {

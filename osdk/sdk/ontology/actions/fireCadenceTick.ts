@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace fireCadenceTick {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actorActive: {
+      displayName: 'ActorActive';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +35,11 @@ export namespace fireCadenceTick {
       nullable: false;
       type: 'boolean';
     };
-    executed: {
-      displayName: 'Executed';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,29 +47,35 @@ export namespace fireCadenceTick {
       nullable: false;
       type: 'string';
     };
+    firedAt: {
+      displayName: 'FiredAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    loopPhase: {
-      displayName: 'LoopPhase';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    scheduledAt: {
-      displayName: 'ScheduledAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    tickId: {
-      displayName: 'TickId';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    tickSequence: {
+      displayName: 'TickSequence';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -74,24 +92,30 @@ export namespace fireCadenceTick {
   };
 
   /**
-   * Triggers a scheduled cadence tick to initiate the outer loop for video production.
+   * Fires a scheduled cadence tick to trigger the outer loop for video production.
    */
   export interface Params {
+    readonly actorActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executed: ActionParam.PrimitiveType<'boolean'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly firedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly loopPhase: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scheduledAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tickId: ActionParam.PrimitiveType<'string'>;
+    readonly tickSequence: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,7 +125,7 @@ export namespace fireCadenceTick {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers a scheduled cadence tick to initiate the outer loop for video production.
+     * Fires a scheduled cadence tick to trigger the outer loop for video production.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fireCadenceTick.Params,
@@ -116,27 +140,30 @@ export namespace fireCadenceTick {
 }
 
 /**
- * Triggers a scheduled cadence tick to initiate the outer loop for video production.
+ * Fires a scheduled cadence tick to trigger the outer loop for video production.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} actorActive
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"boolean">} executed
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} firedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} loopPhase
- * @param {ActionParam.PrimitiveType<"timestamp">} scheduledAt
- * @param {ActionParam.PrimitiveType<"string">} tickId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} tickSequence
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fireCadenceTick extends ActionDefinition<fireCadenceTick.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fireCadenceTick';
-    description: 'Triggers a scheduled cadence tick to initiate the outer loop for video production.';
+    description: 'Fires a scheduled cadence tick to trigger the outer loop for video production.';
     displayName: 'Fire Cadence Tick';
     modifiedEntities: {
       CadenceTick: {
