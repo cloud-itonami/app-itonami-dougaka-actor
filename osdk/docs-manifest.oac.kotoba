@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-dougaka-actor
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.dougakaactorvideopipeline.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-dougaka-actor")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 3016)
+    (:md/sha256 "c35055fcfbf04410567954d99d1a3db987762f352c4b0ad7ecf75f1b2259b103"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8598)
+    (:md/sha256 "6a115181bdd7ce1ee0e24a06d747f4d8f42bc6a26b2befca3d69005fb3093480"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 7884)
+    (:md/sha256 "fc16eb6c6501600d33910032d771f743fcfb2a95f3275517fd99cb01ee3c82e9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 5296)
+    (:md/sha256 "e9ec3672374aa99863fd39dfc640af96a0fe764b26b9792ba2092d0cda3bd3f7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1123)
+    (:md/sha256 "22d7629cb5d73ba11407612a01efc8532fa7eba5ee69febfd7e181212971480b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/profiles/dougaka/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2110)
+    (:md/sha256 "974ca716475595be66401f23317dea044b566ddcfcaeafefe74ccd0527c84bfc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/profiles/dougaka/skills/rhythm-fitness-video/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 3040)
+    (:md/sha256 "316d5ca03b7a1fb2a573ea36189eacb83e0c21546ae0449eaa41d276988a32c8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "topics/README.md")
+    (:md/role :readme)
+    (:md/bytes 7323)
+    (:md/sha256 "f7dd371aabb90b3c3f3bd5ac3504d219da9248ec1c52104dc8bd00487d4f71cb"))
+
+)

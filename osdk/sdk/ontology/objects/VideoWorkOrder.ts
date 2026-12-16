@@ -18,21 +18,23 @@ import type {
 
 export namespace VideoWorkOrder {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decisionId'
     | 'dispatchedAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'shotListSpec'
+    | 'ontologyVerificationState'
+    | 'renderStatus'
+    | 'repositoryAnchorId'
     | 'targetDurationSeconds'
     | 'targetResolution'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workOrderId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly approvalDecision: $SingleLinkAccessor<GovernorDecision>;
+    readonly governingDecision: $SingleLinkAccessor<GovernorDecision>;
     readonly producedVideos: ProducedVideo.ObjectSet;
   }
 
@@ -40,15 +42,15 @@ export namespace VideoWorkOrder {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CreatedAt'
      */
-    readonly decisionId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +66,12 @@ export namespace VideoWorkOrder {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,9 +84,21 @@ export namespace VideoWorkOrder {
     /**
      *   property status: active
      *
-     *   display name: 'ShotListSpec'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shotListSpec: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderStatus'
+     */
+    readonly renderStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +123,6 @@ export namespace VideoWorkOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkOrderId'
-     */
-    readonly workOrderId: $PropType['string'];
   }
   export type StrictProps = Props;
 
@@ -130,16 +144,16 @@ export interface VideoWorkOrder extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VideoWorkOrder';
-  primaryKeyApiName: 'workOrderId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VideoWorkOrder.ObjectSet;
     props: VideoWorkOrder.Props;
     linksType: VideoWorkOrder.Links;
     strictProps: VideoWorkOrder.StrictProps;
-    requiredProps: 'workOrderId';
+    requiredProps: 'entityId';
     apiName: 'VideoWorkOrder';
-    description: 'An approved production work order dispatched to the dougaka pipeline engine for video generation, containing shot-list and design specifications.';
+    description: 'An approved plan dispatched to the dougaka rendering engine for production.';
     displayName: 'Video Work Order';
     icon: {
       type: 'blueprint';
@@ -148,31 +162,31 @@ export interface VideoWorkOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approvalDecision: $ObjectMetadata.Link<GovernorDecision, false>;
+      governingDecision: $ObjectMetadata.Link<GovernorDecision, false>;
       producedVideos: $ObjectMetadata.Link<ProducedVideo, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'workOrderId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +202,12 @@ export interface VideoWorkOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,9 +220,21 @@ export interface VideoWorkOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ShotListSpec'
+       *   display name: 'OntologyVerificationState'
        */
-      shotListSpec: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderStatus'
+       */
+      renderStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,16 +259,10 @@ export interface VideoWorkOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkOrderId'
-       */
-      workOrderId: $PropertyDef<'string', 'non-nullable', 'single'>;
     };
     rid: 'ri.VideoWorkOrder';
     status: 'ACTIVE';
-    titleProperty: 'workOrderId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +272,7 @@ export const VideoWorkOrder = {
   type: 'object',
   apiName: 'VideoWorkOrder',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'workOrderId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VideoWorkOrder',

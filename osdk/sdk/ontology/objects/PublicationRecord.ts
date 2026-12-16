@@ -17,36 +17,37 @@ import type {
 
 export namespace PublicationRecord {
   export type PropertyKeys =
-    | 'actorIdentity'
-    | 'cadenceActive'
+    | 'canonicalTargetId'
+    | 'channelSlug'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'publicationChannel'
-    | 'publicationId'
+    | 'ontologyVerificationState'
+    | 'publicationUrl'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'videoId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly sourceVideo: $SingleLinkAccessor<ProducedVideo>;
+    readonly sourceProducedVideo: $SingleLinkAccessor<ProducedVideo>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorIdentity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorIdentity: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CadenceActive'
+     *   display name: 'ChannelSlug'
      */
-    readonly cadenceActive: $PropType['boolean'] | undefined;
+    readonly channelSlug: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,6 +63,12 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +81,27 @@ export namespace PublicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'PublicationChannel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationChannel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
+     *   display name: 'PublicationUrl'
      */
-    readonly publicationId: $PropType['string'];
+    readonly publicationUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +114,6 @@ export namespace PublicationRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VideoId'
-     */
-    readonly videoId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,16 +135,16 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PublicationRecord';
-  primaryKeyApiName: 'publicationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PublicationRecord.ObjectSet;
     props: PublicationRecord.Props;
     linksType: PublicationRecord.Links;
     strictProps: PublicationRecord.StrictProps;
-    requiredProps: 'publicationId';
+    requiredProps: 'entityId';
     apiName: 'PublicationRecord';
-    description: 'A record of a video being published through the app-aozora /videos pathway, tracking publication status and scheduling.';
+    description: 'An append-only record of a video published through the app-aozora embed pathway.';
     displayName: 'Publication Record';
     icon: {
       type: 'blueprint';
@@ -146,30 +153,30 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceVideo: $ObjectMetadata.Link<ProducedVideo, false>;
+      sourceProducedVideo: $ObjectMetadata.Link<ProducedVideo, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'publicationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorIdentity'
+       *   display name: 'CanonicalTargetId'
        */
-      actorIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CadenceActive'
+       *   display name: 'ChannelSlug'
        */
-      cadenceActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      channelSlug: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,6 +192,12 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +210,27 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublicationChannel'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
+       *   display name: 'PublicationUrl'
        */
-      publicationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      publicationUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,16 +243,10 @@ export interface PublicationRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VideoId'
-       */
-      videoId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.PublicationRecord';
     status: 'ACTIVE';
-    titleProperty: 'publicationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +256,7 @@ export const PublicationRecord = {
   type: 'object',
   apiName: 'PublicationRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'publicationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PublicationRecord',

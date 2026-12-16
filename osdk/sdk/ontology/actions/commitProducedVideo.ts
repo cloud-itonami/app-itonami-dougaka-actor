@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace commitProducedVideo {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace commitProducedVideo {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,22 +53,28 @@ export namespace commitProducedVideo {
       nullable: false;
       type: 'string';
     };
-    ledgerCommitted: {
-      displayName: 'LedgerCommitted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    producedAt: {
-      displayName: 'ProducedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    resolution: {
-      displayName: 'Resolution';
+    renderedAt: {
+      displayName: 'RenderedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    renderQualityScore: {
+      displayName: 'RenderQualityScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -71,61 +89,51 @@ export namespace commitProducedVideo {
       nullable: false;
       type: 'string';
     };
-    videoId: {
-      displayName: 'VideoId';
+    videoPath: {
+      displayName: 'VideoPath';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    videoTitle: {
-      displayName: 'VideoTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    workOrderId: {
-      displayName: 'WorkOrderId';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
   };
 
   /**
-   * Commits a produced video artifact to the append-only ledger for publication eligibility.
+   * Commits a rendered video artifact to the append-only ledger after successful rendering.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly durationSeconds: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ledgerCommitted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly producedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly renderedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly resolution: ActionParam.PrimitiveType<'string'>;
+    readonly renderQualityScore?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly videoId: ActionParam.PrimitiveType<'string'>;
-
-    readonly videoTitle: ActionParam.PrimitiveType<'string'>;
-
-    readonly workOrderId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly videoPath: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Commits a produced video artifact to the append-only ledger for publication eligibility.
+     * Commits a rendered video artifact to the append-only ledger after successful rendering.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: commitProducedVideo.Params,
@@ -140,30 +148,31 @@ export namespace commitProducedVideo {
 }
 
 /**
- * Commits a produced video artifact to the append-only ledger for publication eligibility.
+ * Commits a rendered video artifact to the append-only ledger after successful rendering.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} durationSeconds
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [ledgerCommitted]
- * @param {ActionParam.PrimitiveType<"timestamp">} [producedAt]
- * @param {ActionParam.PrimitiveType<"string">} resolution
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} renderedAt
+ * @param {ActionParam.PrimitiveType<"double">} [renderQualityScore]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} videoId
- * @param {ActionParam.PrimitiveType<"string">} videoTitle
- * @param {ActionParam.PrimitiveType<"string">} [workOrderId]
+ * @param {ActionParam.PrimitiveType<"string">} videoPath
  */
 export interface commitProducedVideo extends ActionDefinition<commitProducedVideo.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'commitProducedVideo';
-    description: 'Commits a produced video artifact to the append-only ledger for publication eligibility.';
+    description: 'Commits a rendered video artifact to the append-only ledger after successful rendering.';
     displayName: 'Commit Produced Video';
     modifiedEntities: {
       ProducedVideo: {

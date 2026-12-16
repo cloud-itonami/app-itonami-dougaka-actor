@@ -2,7 +2,7 @@
   "actionTypes": {
     "commit-produced-video": {
       "apiName": "commit-produced-video",
-      "description": "Commits a produced video artifact to the append-only ledger for publication eligibility.",
+      "description": "Commits a rendered video artifact to the append-only ledger after successful rendering.",
       "displayName": "Commit Produced Video",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -38,6 +47,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -100,31 +118,40 @@
             }
           }
         },
-        "ledgerCommitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "LedgerCommitted",
-          "required": false,
-          "typeClasses": []
-        },
-        "producedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ProducedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "resolution": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Resolution",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderQualityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RenderQualityScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RenderedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -145,31 +172,13 @@
           "required": true,
           "typeClasses": []
         },
-        "videoId": {
+        "videoPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "VideoId",
+          "displayName": "VideoPath",
           "required": true,
-          "typeClasses": []
-        },
-        "videoTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VideoTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "workOrderId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkOrderId",
-          "required": false,
           "typeClasses": []
         }
       },
@@ -178,7 +187,7 @@
     },
     "dispatch-video-work-order": {
       "apiName": "dispatch-video-work-order",
-      "description": "Creates and dispatches a video work order to the dougaka pipeline engine for an approved proposal.",
+      "description": "Creates and dispatches a work order to the dougaka rendering engine for an approved proposal.",
       "displayName": "Dispatch Video Work Order",
       "operations": [
         {
@@ -187,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,22 +214,13 @@
           "required": true,
           "typeClasses": []
         },
-        "decisionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DecisionId",
-          "required": false,
-          "typeClasses": []
-        },
         "dispatchedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "DispatchedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -220,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -285,13 +303,31 @@
             }
           }
         },
-        "shotListSpec": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShotListSpec",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renderStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RenderStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "targetDurationSeconds": {
@@ -329,15 +365,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "workOrderId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkOrderId",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.dispatch-video-work-order",
@@ -345,7 +372,7 @@
     },
     "fire-cadence-tick": {
       "apiName": "fire-cadence-tick",
-      "description": "Triggers a scheduled cadence tick to initiate the outer loop for video production.",
+      "description": "Fires a scheduled cadence tick to trigger the outer loop for video production.",
       "displayName": "Fire Cadence Tick",
       "operations": [
         {
@@ -354,6 +381,24 @@
         }
       ],
       "parameters": {
+        "actorActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ActorActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -372,12 +417,12 @@
           "required": true,
           "typeClasses": []
         },
-        "executed": {
+        "entityId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Executed",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -407,6 +452,15 @@
               }
             }
           }
+        },
+        "firedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FiredAt",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -443,30 +497,30 @@
             }
           }
         },
-        "loopPhase": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LoopPhase",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "scheduledAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ScheduledAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "tickId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TickId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tickSequence": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TickSequence",
           "required": true,
           "typeClasses": []
         },
@@ -494,7 +548,7 @@
     },
     "publish-video-record": {
       "apiName": "publish-video-record",
-      "description": "Records the publication of a committed video through the app-aozora embed-video pathway.",
+      "description": "Records the publication of a produced video through the app-aozora embed pathway.",
       "displayName": "Publish Video Record",
       "operations": [
         {
@@ -503,22 +557,22 @@
         }
       ],
       "parameters": {
-        "actorIdentity": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorIdentity",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "cadenceActive": {
+        "channelSlug": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CadenceActive",
-          "required": false,
+          "displayName": "ChannelSlug",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -536,6 +590,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -601,21 +664,21 @@
             }
           }
         },
-        "publicationChannel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationChannel",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "publicationId": {
+        "publicationUrl": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicationId",
+          "displayName": "PublicationUrl",
           "required": true,
           "typeClasses": []
         },
@@ -626,6 +689,15 @@
           "description": "",
           "displayName": "PublishedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -645,15 +717,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "videoId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VideoId",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-video-record",
@@ -661,7 +724,7 @@
     },
     "render-governor-verdict": {
       "apiName": "render-governor-verdict",
-      "description": "Records the governor's censorship verdict (commit, hold, or hard-reject) on a theme proposal.",
+      "description": "Records the DougakaGovernor verdict (approve or reject) on a sealed theme proposal.",
       "displayName": "Render Governor Verdict",
       "operations": [
         {
@@ -670,12 +733,12 @@
         }
       ],
       "parameters": {
-        "cleanScore": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CleanScore",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -697,21 +760,21 @@
           "required": true,
           "typeClasses": []
         },
-        "decisionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DecisionId",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -777,12 +840,12 @@
             }
           }
         },
-        "proposalId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -793,6 +856,15 @@
           "description": "",
           "displayName": "Rationale",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -828,7 +900,7 @@
     },
     "seal-theme-proposal": {
       "apiName": "seal-theme-proposal",
-      "description": "Seals a theme proposal and forwards it to DougakaGovernor for censorship review.",
+      "description": "Marks a VideoLLM-generated theme proposal as sealed, making it eligible for governor review.",
       "displayName": "Seal Theme Proposal",
       "operations": [
         {
@@ -837,6 +909,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -852,6 +933,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -881,15 +971,6 @@
               }
             }
           }
-        },
-        "genreCategory": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GenreCategory",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -926,13 +1007,13 @@
             }
           }
         },
-        "proposalId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "proposedAt": {
@@ -941,7 +1022,16 @@
           },
           "description": "",
           "displayName": "ProposedAt",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sealed": {
@@ -953,6 +1043,24 @@
           "required": false,
           "typeClasses": []
         },
+        "shotListDraft": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShotListDraft",
+          "required": true,
+          "typeClasses": []
+        },
+        "themeCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ThemeCategory",
+          "required": true,
+          "typeClasses": []
+        },
         "themeTitle": {
           "dataType": {
             "type": "string"
@@ -960,15 +1068,6 @@
           "description": "",
           "displayName": "ThemeTitle",
           "required": true,
-          "typeClasses": []
-        },
-        "tickId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TickId",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -996,117 +1095,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-dougaka-actor under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CadenceTick": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1118,7 +1209,7 @@
           "apiName": "triggeredProposals",
           "cardinality": "MANY",
           "displayName": "triggeredProposals",
-          "linkTypeRid": "ri.CadenceTick.cadence-tick-theme-proposal.ThemeProposal",
+          "linkTypeRid": "ri.CadenceTick.cadence-tick-triggered.ThemeProposal",
           "objectTypeApiName": "ThemeProposal",
           "status": "ACTIVE"
         }
@@ -1127,7 +1218,7 @@
         "aliases": [],
         "apiName": "CadenceTick",
         "datasources": [],
-        "description": "A scheduled cadence tick event that triggers the outer loop for video production, driving the four-layer pipeline architecture.",
+        "description": "A scheduled tick event that triggers the outer loop for video production.",
         "displayName": "Cadence Tick",
         "icon": {
           "color": "#2D72D2",
@@ -1135,8 +1226,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "tickId",
+        "primaryKey": "entityId",
         "properties": {
+          "actorActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ActorActive",
+            "rid": "ri.CadenceTick.actorActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CadenceTick.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1161,12 +1276,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executed": {
+          "entityId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Executed",
-            "rid": "ri.CadenceTick.executed",
+            "displayName": "EntityId",
+            "rid": "ri.CadenceTick.entityId",
             "status": {
               "type": "active"
             },
@@ -1185,6 +1300,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "firedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FiredAt",
+            "rid": "ri.CadenceTick.firedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1197,36 +1324,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "loopPhase": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LoopPhase",
-            "rid": "ri.CadenceTick.loopPhase",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CadenceTick.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scheduledAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ScheduledAt",
-            "rid": "ri.CadenceTick.scheduledAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CadenceTick.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tickId": {
+          "tickSequence": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "TickId",
-            "rid": "ri.CadenceTick.tickId",
+            "displayName": "TickSequence",
+            "rid": "ri.CadenceTick.tickSequence",
             "status": {
               "type": "active"
             },
@@ -1260,14 +1387,14 @@
         },
         "rid": "ri.CadenceTick",
         "status": "ACTIVE",
-        "titleProperty": "tickId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "GovernorDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1276,11 +1403,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceProposal",
+          "apiName": "governedProposal",
           "cardinality": "ONE",
-          "displayName": "sourceProposal",
-          "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.ThemeProposal.theme-proposal-governor-decision.GovernorDecision",
+          "displayName": "governedProposal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ThemeProposal.theme-proposal-governed.GovernorDecision",
           "objectTypeApiName": "ThemeProposal",
           "status": "ACTIVE"
         },
@@ -1288,7 +1415,7 @@
           "apiName": "workOrders",
           "cardinality": "MANY",
           "displayName": "workOrders",
-          "linkTypeRid": "ri.GovernorDecision.governor-decision-video-work-order.VideoWorkOrder",
+          "linkTypeRid": "ri.GovernorDecision.governor-decision-work-ordered.VideoWorkOrder",
           "objectTypeApiName": "VideoWorkOrder",
           "status": "ACTIVE"
         }
@@ -1297,7 +1424,7 @@
         "aliases": [],
         "apiName": "GovernorDecision",
         "datasources": [],
-        "description": "A censorship and approval decision made by DougakaGovernor on a theme proposal, resulting in commit, hold, or hard-reject outcomes.",
+        "description": "The DougakaGovernor verdict on a theme proposal, either approved or rejected.",
         "displayName": "Governor Decision",
         "icon": {
           "color": "#2D72D2",
@@ -1305,14 +1432,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "decisionId",
+        "primaryKey": "entityId",
         "properties": {
-          "cleanScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CleanScore",
-            "rid": "ri.GovernorDecision.cleanScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorDecision.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1343,24 +1470,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DecisionId",
-            "rid": "ri.GovernorDecision.decisionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.GovernorDecision.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.GovernorDecision.entityId",
             "status": {
               "type": "active"
             },
@@ -1391,12 +1518,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.GovernorDecision.proposalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorDecision.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1409,6 +1536,18 @@
             },
             "displayName": "Rationale",
             "rid": "ri.GovernorDecision.rationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorDecision.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1454,14 +1593,14 @@
         },
         "rid": "ri.GovernorDecision",
         "status": "ACTIVE",
-        "titleProperty": "decisionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProducedVideo": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1473,8 +1612,8 @@
           "apiName": "sourceWorkOrder",
           "cardinality": "ONE",
           "displayName": "sourceWorkOrder",
-          "foreignKeyPropertyApiName": "workOrderId",
-          "linkTypeRid": "ri.VideoWorkOrder.video-work-order-produced-video.ProducedVideo",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VideoWorkOrder.work-order-produced.ProducedVideo",
           "objectTypeApiName": "VideoWorkOrder",
           "status": "ACTIVE"
         },
@@ -1482,7 +1621,7 @@
           "apiName": "publicationRecords",
           "cardinality": "MANY",
           "displayName": "publicationRecords",
-          "linkTypeRid": "ri.ProducedVideo.produced-video-publication-record.PublicationRecord",
+          "linkTypeRid": "ri.ProducedVideo.produced-video-published.PublicationRecord",
           "objectTypeApiName": "PublicationRecord",
           "status": "ACTIVE"
         }
@@ -1491,16 +1630,28 @@
         "aliases": [],
         "apiName": "ProducedVideo",
         "datasources": [],
-        "description": "A completed video artifact stored in the append-only ledger, ready for publication through the app-aozora embed-video pathway.",
-        "displayName": "Produced Video Artifact",
+        "description": "A rendered video artifact committed to the append-only ledger.",
+        "displayName": "Produced Video",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "videoId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProducedVideo.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1537,6 +1688,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ProducedVideo.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1561,36 +1724,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ledgerCommitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "LedgerCommitted",
-            "rid": "ri.ProducedVideo.ledgerCommitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "producedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ProducedAt",
-            "rid": "ri.ProducedVideo.producedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "resolution": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Resolution",
-            "rid": "ri.ProducedVideo.resolution",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProducedVideo.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderQualityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RenderQualityScore",
+            "rid": "ri.ProducedVideo.renderQualityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RenderedAt",
+            "rid": "ri.ProducedVideo.renderedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProducedVideo.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1621,36 +1796,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "videoId": {
+          "videoPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "VideoId",
-            "rid": "ri.ProducedVideo.videoId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "videoTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VideoTitle",
-            "rid": "ri.ProducedVideo.videoTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "workOrderId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkOrderId",
-            "rid": "ri.ProducedVideo.workOrderId",
+            "displayName": "VideoPath",
+            "rid": "ri.ProducedVideo.videoPath",
             "status": {
               "type": "active"
             },
@@ -1660,14 +1811,14 @@
         },
         "rid": "ri.ProducedVideo",
         "status": "ACTIVE",
-        "titleProperty": "videoId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PublicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1676,11 +1827,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceVideo",
+          "apiName": "sourceProducedVideo",
           "cardinality": "ONE",
-          "displayName": "sourceVideo",
-          "foreignKeyPropertyApiName": "videoId",
-          "linkTypeRid": "ri.ProducedVideo.produced-video-publication-record.PublicationRecord",
+          "displayName": "sourceProducedVideo",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProducedVideo.produced-video-published.PublicationRecord",
           "objectTypeApiName": "ProducedVideo",
           "status": "ACTIVE"
         }
@@ -1689,7 +1840,7 @@
         "aliases": [],
         "apiName": "PublicationRecord",
         "datasources": [],
-        "description": "A record of a video being published through the app-aozora /videos pathway, tracking publication status and scheduling.",
+        "description": "An append-only record of a video published through the app-aozora embed pathway.",
         "displayName": "Publication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1697,26 +1848,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "publicationId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorIdentity": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorIdentity",
-            "rid": "ri.PublicationRecord.actorIdentity",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PublicationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cadenceActive": {
+          "channelSlug": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CadenceActive",
-            "rid": "ri.PublicationRecord.cadenceActive",
+            "displayName": "ChannelSlug",
+            "rid": "ri.PublicationRecord.channelSlug",
             "status": {
               "type": "active"
             },
@@ -1747,6 +1898,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PublicationRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1771,24 +1934,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationChannel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationChannel",
-            "rid": "ri.PublicationRecord.publicationChannel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PublicationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationId": {
+          "publicationUrl": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationId",
-            "rid": "ri.PublicationRecord.publicationId",
+            "displayName": "PublicationUrl",
+            "rid": "ri.PublicationRecord.publicationUrl",
             "status": {
               "type": "active"
             },
@@ -1801,6 +1964,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.PublicationRecord.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PublicationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1830,30 +2005,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "videoId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VideoId",
-            "rid": "ri.PublicationRecord.videoId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PublicationRecord",
         "status": "ACTIVE",
-        "titleProperty": "publicationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ThemeProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1865,7 +2028,7 @@
           "apiName": "governorDecisions",
           "cardinality": "MANY",
           "displayName": "governorDecisions",
-          "linkTypeRid": "ri.ThemeProposal.theme-proposal-governor-decision.GovernorDecision",
+          "linkTypeRid": "ri.ThemeProposal.theme-proposal-governed.GovernorDecision",
           "objectTypeApiName": "GovernorDecision",
           "status": "ACTIVE"
         },
@@ -1873,9 +2036,27 @@
           "apiName": "triggeringTick",
           "cardinality": "ONE",
           "displayName": "triggeringTick",
-          "foreignKeyPropertyApiName": "tickId",
-          "linkTypeRid": "ri.CadenceTick.cadence-tick-theme-proposal.ThemeProposal",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CadenceTick.cadence-tick-triggered.ThemeProposal",
           "objectTypeApiName": "CadenceTick",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dougaka-actor-video-pipeline-to-repository-anchor.ThemeProposal",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dougaka-actor-video-pipeline-to-canonical-parent.ThemeProposal",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1883,7 +2064,7 @@
         "aliases": [],
         "apiName": "ThemeProposal",
         "datasources": [],
-        "description": "A theme or concept proposed by VideoLLM as a candidate for short-video production, covering street-walk, life-hack, observation, or mini-documentary genres.",
+        "description": "A VideoLLM-generated proposal for a short-video theme, sealed before governor review.",
         "displayName": "Theme Proposal",
         "icon": {
           "color": "#2D72D2",
@@ -1891,8 +2072,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "proposalId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ThemeProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1917,24 +2110,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ThemeProposal.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.ThemeProposal.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "genreCategory": {
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GenreCategory",
-            "rid": "ri.ThemeProposal.genreCategory",
+            "displayName": "ExecutionMode",
+            "rid": "ri.ThemeProposal.executionMode",
             "status": {
               "type": "active"
             },
@@ -1953,12 +2146,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.ThemeProposal.proposalId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ThemeProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1977,6 +2170,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ThemeProposal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sealed": {
             "dataType": {
               "type": "boolean"
@@ -1989,24 +2194,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "themeTitle": {
+          "shotListDraft": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ThemeTitle",
-            "rid": "ri.ThemeProposal.themeTitle",
+            "displayName": "ShotListDraft",
+            "rid": "ri.ThemeProposal.shotListDraft",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tickId": {
+          "themeCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TickId",
-            "rid": "ri.ThemeProposal.tickId",
+            "displayName": "ThemeCategory",
+            "rid": "ri.ThemeProposal.themeCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "themeTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ThemeTitle",
+            "rid": "ri.ThemeProposal.themeTitle",
             "status": {
               "type": "active"
             },
@@ -2040,14 +2257,14 @@
         },
         "rid": "ri.ThemeProposal",
         "status": "ACTIVE",
-        "titleProperty": "proposalId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "VideoWorkOrder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2056,11 +2273,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "approvalDecision",
+          "apiName": "governingDecision",
           "cardinality": "ONE",
-          "displayName": "approvalDecision",
-          "foreignKeyPropertyApiName": "decisionId",
-          "linkTypeRid": "ri.GovernorDecision.governor-decision-video-work-order.VideoWorkOrder",
+          "displayName": "governingDecision",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GovernorDecision.governor-decision-work-ordered.VideoWorkOrder",
           "objectTypeApiName": "GovernorDecision",
           "status": "ACTIVE"
         },
@@ -2068,7 +2285,7 @@
           "apiName": "producedVideos",
           "cardinality": "MANY",
           "displayName": "producedVideos",
-          "linkTypeRid": "ri.VideoWorkOrder.video-work-order-produced-video.ProducedVideo",
+          "linkTypeRid": "ri.VideoWorkOrder.work-order-produced.ProducedVideo",
           "objectTypeApiName": "ProducedVideo",
           "status": "ACTIVE"
         }
@@ -2077,7 +2294,7 @@
         "aliases": [],
         "apiName": "VideoWorkOrder",
         "datasources": [],
-        "description": "An approved production work order dispatched to the dougaka pipeline engine for video generation, containing shot-list and design specifications.",
+        "description": "An approved plan dispatched to the dougaka rendering engine for production.",
         "displayName": "Video Work Order",
         "icon": {
           "color": "#2D72D2",
@@ -2085,26 +2302,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "workOrderId",
+        "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.VideoWorkOrder.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VideoWorkOrder.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "decisionId": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DecisionId",
-            "rid": "ri.VideoWorkOrder.decisionId",
+            "displayName": "CreatedAt",
+            "rid": "ri.VideoWorkOrder.createdAt",
             "status": {
               "type": "active"
             },
@@ -2135,6 +2352,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.VideoWorkOrder.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2159,12 +2388,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shotListSpec": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShotListSpec",
-            "rid": "ri.VideoWorkOrder.shotListSpec",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VideoWorkOrder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RenderStatus",
+            "rid": "ri.VideoWorkOrder.renderStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VideoWorkOrder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2218,13 +2471,70 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workOrderId": {
+          }
+        },
+        "rid": "ri.VideoWorkOrder",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dougakaActorVideoPipelineGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "dougakaActorVideoPipelineGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.dougaka-actor-video-pipeline-to-repository-anchor.ThemeProposal",
+          "objectTypeApiName": "ThemeProposal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WorkOrderId",
-            "rid": "ri.VideoWorkOrder.workOrderId",
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
             "status": {
               "type": "active"
             },
@@ -2232,59 +2542,112 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.VideoWorkOrder",
+        "rid": "ri.gov.RepositoryAnchor",
         "status": "ACTIVE",
-        "titleProperty": "workOrderId"
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "dougakaActorVideoPipelineDomainItems",
+          "cardinality": "MANY",
+          "displayName": "dougakaActorVideoPipelineDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.dougaka-actor-video-pipeline-to-canonical-parent.ThemeProposal",
+          "objectTypeApiName": "ThemeProposal",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDougakaActor",
-    "description": "Ontology for the autonomous short-video production pipeline of dougaka-actor, covering theme ideation, VideoLLM proposals, governor censorship decisions, append-only ledgers, and published video artif",
-    "displayName": "Dougaka Actor Video Production Ontology",
+    "description": "Autonomous short-video production ontology covering theme proposal, governor adjudication, work-order dispatch, rendering, and publication for the dougaka-actor system.",
+    "displayName": "Dougaka Actor Video Pipeline",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-dougaka-actor-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

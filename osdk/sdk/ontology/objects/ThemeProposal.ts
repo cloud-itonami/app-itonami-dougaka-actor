@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GovernorDecision } from './GovernorDecision.js';
 import type { CadenceTick } from './CadenceTick.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,36 @@ import type {
 
 export namespace ThemeProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'genreCategory'
     | 'governanceStatus'
-    | 'proposalId'
+    | 'ontologyVerificationState'
     | 'proposedAt'
+    | 'repositoryAnchorId'
     | 'sealed'
+    | 'shotListDraft'
+    | 'themeCategory'
     | 'themeTitle'
-    | 'tickId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly governorDecisions: GovernorDecision.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly triggeringTick: $SingleLinkAccessor<CadenceTick>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,15 +65,15 @@ export namespace ThemeProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'GenreCategory'
+     *   display name: 'ExecutionMode'
      */
-    readonly genreCategory: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +83,9 @@ export namespace ThemeProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +95,33 @@ export namespace ThemeProposal {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Sealed'
      */
     readonly sealed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThemeTitle'
+     *   display name: 'ShotListDraft'
      */
-    readonly themeTitle: $PropType['string'] | undefined;
+    readonly shotListDraft: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TickId'
+     *   display name: 'ThemeCategory'
      */
-    readonly tickId: $PropType['string'] | undefined;
+    readonly themeCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThemeTitle'
+     */
+    readonly themeTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +155,16 @@ export interface ThemeProposal extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ThemeProposal';
-  primaryKeyApiName: 'proposalId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ThemeProposal.ObjectSet;
     props: ThemeProposal.Props;
     linksType: ThemeProposal.Links;
     strictProps: ThemeProposal.StrictProps;
-    requiredProps: 'proposalId';
+    requiredProps: 'entityId';
     apiName: 'ThemeProposal';
-    description: 'A theme or concept proposed by VideoLLM as a candidate for short-video production, covering street-walk, life-hack, observation, or mini-documentary genres.';
+    description: 'A VideoLLM-generated proposal for a short-video theme, sealed before governor review.';
     displayName: 'Theme Proposal';
     icon: {
       type: 'blueprint';
@@ -148,19 +173,27 @@ export interface ThemeProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       governorDecisions: $ObjectMetadata.Link<GovernorDecision, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       triggeringTick: $ObjectMetadata.Link<CadenceTick, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,15 +209,15 @@ export interface ThemeProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GenreCategory'
+       *   display name: 'ExecutionMode'
        */
-      genreCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +227,9 @@ export interface ThemeProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +239,33 @@ export interface ThemeProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Sealed'
        */
       sealed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThemeTitle'
+       *   display name: 'ShotListDraft'
        */
-      themeTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      shotListDraft: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TickId'
+       *   display name: 'ThemeCategory'
        */
-      tickId: $PropertyDef<'string', 'nullable', 'single'>;
+      themeCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThemeTitle'
+       */
+      themeTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +281,7 @@ export interface ThemeProposal extends $ObjectTypeDefinition {
     };
     rid: 'ri.ThemeProposal';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +291,7 @@ export const ThemeProposal = {
   type: 'object',
   apiName: 'ThemeProposal',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ThemeProposal',

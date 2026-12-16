@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-dougaka-actor under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,24 @@ export const objThemeProposal = defineObject({
   apiName: "ThemeProposal",
   displayName: "Theme Proposal",
   pluralDisplayName: "Theme Proposals",
-  description: "A theme or concept proposed by VideoLLM as a candidate for short-video production, covering street-walk, life-hack, observation, or mini-documentary genres.",
-  primaryKeyPropertyApiName: "proposalId",
-  titlePropertyApiName: "proposalId",
+  description: "A VideoLLM-generated proposal for a short-video theme, sealed before governor review.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    proposalId: str(),
+    entityId: str(),
     themeTitle: str(),
-    genreCategory: str(),
+    themeCategory: str(),
+    shotListDraft: str(),
     proposedAt: ts(),
     sealed: bool(),
-    tickId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +155,22 @@ export const objGovernorDecision = defineObject({
   apiName: "GovernorDecision",
   displayName: "Governor Decision",
   pluralDisplayName: "Governor Decisions",
-  description: "A censorship and approval decision made by DougakaGovernor on a theme proposal, resulting in commit, hold, or hard-reject outcomes.",
-  primaryKeyPropertyApiName: "decisionId",
-  titlePropertyApiName: "decisionId",
+  description: "The DougakaGovernor verdict on a theme proposal, either approved or rejected.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    decisionId: str(),
+    entityId: str(),
     verdict: str(),
     rationale: str(),
     decidedAt: ts(),
-    cleanScore: dbl(),
-    proposalId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +180,23 @@ export const objVideoWorkOrder = defineObject({
   apiName: "VideoWorkOrder",
   displayName: "Video Work Order",
   pluralDisplayName: "Video Work Orders",
-  description: "An approved production work order dispatched to the dougaka pipeline engine for video generation, containing shot-list and design specifications.",
-  primaryKeyPropertyApiName: "workOrderId",
-  titlePropertyApiName: "workOrderId",
+  description: "An approved plan dispatched to the dougaka rendering engine for production.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    workOrderId: str(),
-    shotListSpec: str(),
+    entityId: str(),
     targetResolution: str(),
     targetDurationSeconds: int(),
     dispatchedAt: ts(),
-    decisionId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    renderStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,24 +204,25 @@ export const objVideoWorkOrder = defineObject({
 
 export const objProducedVideo = defineObject({
   apiName: "ProducedVideo",
-  displayName: "Produced Video Artifact",
-  pluralDisplayName: "Produced Video Artifacts",
-  description: "A completed video artifact stored in the append-only ledger, ready for publication through the app-aozora embed-video pathway.",
-  primaryKeyPropertyApiName: "videoId",
-  titlePropertyApiName: "videoId",
+  displayName: "Produced Video",
+  pluralDisplayName: "Produced Videos",
+  description: "A rendered video artifact committed to the append-only ledger.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    videoId: str(),
-    videoTitle: str(),
+    entityId: str(),
+    videoPath: str(),
     durationSeconds: int(),
-    resolution: str(),
-    producedAt: ts(),
-    ledgerCommitted: bool(),
-    workOrderId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    renderedAt: ts(),
+    renderQualityScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +232,22 @@ export const objPublicationRecord = defineObject({
   apiName: "PublicationRecord",
   displayName: "Publication Record",
   pluralDisplayName: "Publication Records",
-  description: "A record of a video being published through the app-aozora /videos pathway, tracking publication status and scheduling.",
-  primaryKeyPropertyApiName: "publicationId",
-  titlePropertyApiName: "publicationId",
+  description: "An append-only record of a video published through the app-aozora embed pathway.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    publicationId: str(),
+    entityId: str(),
+    publicationUrl: str(),
     publishedAt: ts(),
-    publicationChannel: str(),
-    actorIdentity: str(),
-    cadenceActive: bool(),
-    videoId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    channelSlug: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,26 +257,29 @@ export const objCadenceTick = defineObject({
   apiName: "CadenceTick",
   displayName: "Cadence Tick",
   pluralDisplayName: "Cadence Ticks",
-  description: "A scheduled cadence tick event that triggers the outer loop for video production, driving the four-layer pipeline architecture.",
-  primaryKeyPropertyApiName: "tickId",
-  titlePropertyApiName: "tickId",
+  description: "A scheduled tick event that triggers the outer loop for video production.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    tickId: str(),
-    scheduledAt: ts(),
-    loopPhase: str(),
-    executed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    tickSequence: int(),
+    firedAt: ts(),
+    actorActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkThemeProposalGovernorDecision = defineLink({
-  apiName: "themeProposalGovernorDecision",
+export const linkThemeProposalGoverned = defineLink({
+  apiName: "themeProposalGoverned",
   one: {
     object: objThemeProposal,
     metadata: {
@@ -237,17 +292,17 @@ export const linkThemeProposalGovernorDecision = defineLink({
   toMany: {
     object: objGovernorDecision,
     metadata: {
-      apiName: "sourceProposal",
-      displayName: "sourceProposal",
-      pluralDisplayName: "sourceProposal",
+      apiName: "governedProposal",
+      displayName: "governedProposal",
+      pluralDisplayName: "governedProposal",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "proposalId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkGovernorDecisionVideoWorkOrder = defineLink({
-  apiName: "governorDecisionVideoWorkOrder",
+export const linkGovernorDecisionWorkOrdered = defineLink({
+  apiName: "governorDecisionWorkOrdered",
   one: {
     object: objGovernorDecision,
     metadata: {
@@ -260,17 +315,17 @@ export const linkGovernorDecisionVideoWorkOrder = defineLink({
   toMany: {
     object: objVideoWorkOrder,
     metadata: {
-      apiName: "approvalDecision",
-      displayName: "approvalDecision",
-      pluralDisplayName: "approvalDecision",
+      apiName: "governingDecision",
+      displayName: "governingDecision",
+      pluralDisplayName: "governingDecision",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "decisionId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkVideoWorkOrderProducedVideo = defineLink({
-  apiName: "videoWorkOrderProducedVideo",
+export const linkWorkOrderProduced = defineLink({
+  apiName: "workOrderProduced",
   one: {
     object: objVideoWorkOrder,
     metadata: {
@@ -289,11 +344,11 @@ export const linkVideoWorkOrderProducedVideo = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "workOrderId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkProducedVideoPublicationRecord = defineLink({
-  apiName: "producedVideoPublicationRecord",
+export const linkProducedVideoPublished = defineLink({
+  apiName: "producedVideoPublished",
   one: {
     object: objProducedVideo,
     metadata: {
@@ -306,17 +361,17 @@ export const linkProducedVideoPublicationRecord = defineLink({
   toMany: {
     object: objPublicationRecord,
     metadata: {
-      apiName: "sourceVideo",
-      displayName: "sourceVideo",
-      pluralDisplayName: "sourceVideo",
+      apiName: "sourceProducedVideo",
+      displayName: "sourceProducedVideo",
+      pluralDisplayName: "sourceProducedVideo",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "videoId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCadenceTickThemeProposal = defineLink({
-  apiName: "cadenceTickThemeProposal",
+export const linkCadenceTickTriggered = defineLink({
+  apiName: "cadenceTickTriggered",
   one: {
     object: objCadenceTick,
     metadata: {
@@ -335,20 +390,66 @@ export const linkCadenceTickThemeProposal = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "tickId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "dougakaActorVideoPipelineToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "dougakaActorVideoPipelineGovernedRecords",
+      displayName: "dougakaActorVideoPipelineGovernedRecords",
+      pluralDisplayName: "dougakaActorVideoPipelineGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objThemeProposal,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "dougakaActorVideoPipelineToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "dougakaActorVideoPipelineDomainItems",
+      displayName: "dougakaActorVideoPipelineDomainItems",
+      pluralDisplayName: "dougakaActorVideoPipelineDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objThemeProposal,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionSealThemeProposal = defineCreateObjectAction({
   objectType: objThemeProposal,
   apiName: "seal-theme-proposal",
   displayName: "Seal Theme Proposal",
-  description: "Seals a theme proposal and forwards it to DougakaGovernor for censorship review.",
+  description: "Marks a VideoLLM-generated theme proposal as sealed, making it eligible for governor review.",
   status: "active",
   parameterConfiguration: {
-    proposalId: reqStr(),
+    entityId: reqStr(),
     themeTitle: reqStr(),
-    genreCategory: reqStr(),
-    proposedAt: reqTs(),
+    themeCategory: reqStr(),
+    shotListDraft: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,10 +462,10 @@ export const actionRenderGovernorVerdict = defineCreateObjectAction({
   objectType: objGovernorDecision,
   apiName: "render-governor-verdict",
   displayName: "Render Governor Verdict",
-  description: "Records the governor's censorship verdict (commit, hold, or hard-reject) on a theme proposal.",
+  description: "Records the DougakaGovernor verdict (approve or reject) on a sealed theme proposal.",
   status: "active",
   parameterConfiguration: {
-    decisionId: reqStr(),
+    entityId: reqStr(),
     verdict: reqStr(),
     rationale: reqStr(),
     decidedAt: reqTs(),
@@ -380,13 +481,13 @@ export const actionDispatchVideoWorkOrder = defineCreateObjectAction({
   objectType: objVideoWorkOrder,
   apiName: "dispatch-video-work-order",
   displayName: "Dispatch Video Work Order",
-  description: "Creates and dispatches a video work order to the dougaka pipeline engine for an approved proposal.",
+  description: "Creates and dispatches a work order to the dougaka rendering engine for an approved proposal.",
   status: "active",
   parameterConfiguration: {
-    workOrderId: reqStr(),
-    shotListSpec: reqStr(),
+    entityId: reqStr(),
     targetResolution: reqStr(),
     targetDurationSeconds: reqInt(),
+    dispatchedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +500,13 @@ export const actionCommitProducedVideo = defineCreateObjectAction({
   objectType: objProducedVideo,
   apiName: "commit-produced-video",
   displayName: "Commit Produced Video",
-  description: "Commits a produced video artifact to the append-only ledger for publication eligibility.",
+  description: "Commits a rendered video artifact to the append-only ledger after successful rendering.",
   status: "active",
   parameterConfiguration: {
-    videoId: reqStr(),
-    videoTitle: reqStr(),
+    entityId: reqStr(),
+    videoPath: reqStr(),
     durationSeconds: reqInt(),
-    resolution: reqStr(),
+    renderedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +519,13 @@ export const actionPublishVideoRecord = defineCreateObjectAction({
   objectType: objPublicationRecord,
   apiName: "publish-video-record",
   displayName: "Publish Video Record",
-  description: "Records the publication of a committed video through the app-aozora embed-video pathway.",
+  description: "Records the publication of a produced video through the app-aozora embed pathway.",
   status: "active",
   parameterConfiguration: {
-    publicationId: reqStr(),
+    entityId: reqStr(),
+    publicationUrl: reqStr(),
     publishedAt: reqTs(),
-    publicationChannel: reqStr(),
-    actorIdentity: reqStr(),
+    channelSlug: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -437,13 +538,13 @@ export const actionFireCadenceTick = defineCreateObjectAction({
   objectType: objCadenceTick,
   apiName: "fire-cadence-tick",
   displayName: "Fire Cadence Tick",
-  description: "Triggers a scheduled cadence tick to initiate the outer loop for video production.",
+  description: "Fires a scheduled cadence tick to trigger the outer loop for video production.",
   status: "active",
   parameterConfiguration: {
-    tickId: reqStr(),
-    scheduledAt: reqTs(),
-    loopPhase: reqStr(),
-    executed: reqBool(),
+    entityId: reqStr(),
+    tickSequence: reqInt(),
+    firedAt: reqTs(),
+    actorActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
